@@ -1,0 +1,26 @@
+{% extends "LIFE_MARKET/base.html" %}
+{% block title %}Yangi mahsulot — LIFE MARKET v1.0{% endblock %}
+
+{% block content %}
+<div class="glass glass-card max-w-2xl mx-auto fade-in">
+    <h1 class="section-title mb-6">+ Yangi mahsulot qo‘shish</h1>
+
+    <form method="post" enctype="multipart/form-data" class="space-y-5">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <p class="text-sm mt-1" style="color:#fca5a5;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="btn-glow">Saqlash</button>
+            <a href="{% url 'accounts:dashboard' %}" class="btn-ghost">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

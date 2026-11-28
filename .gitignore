@@ -1,0 +1,32 @@
+# Muhit o'zgaruvchilari va maxfiy kalitlar
+.env
+.env.*
+*.local
+local_settings.py
+
+# Python va Django kesh / vaqtinchalik fayllar
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# Lokal baza (Neon ishlatayotganimiz uchun)
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+
+# Virtual muhit
+venv/
+env/
+.venv/
+ENV/
+
+# Yuklangan media va yig'ilgan statik fayllar
+media/
+staticfiles/
+
+# Muharrir va operatsion tizim fayllari
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

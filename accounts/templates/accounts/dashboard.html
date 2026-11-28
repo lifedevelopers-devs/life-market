@@ -1,0 +1,84 @@
+{% extends "LIFE_MARKET/base.html" %}
+{% block title %}Kabinet — LIFE MARKET v 1.0{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-1">Salom, {{ user.username }}!</h1>
+<p class="text-muted mb-6">Sizning rol'ingiz: <span class="text-emerald-300 font-semibold">{{ user.get_role_display }}</span></p>
+
+{% if user.role == 'seller' %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2">
+            <h2 class="text-lg font-bold text-white mb-3">Mening mahsulotlarim</h2>
+            {% if products %}
+                <div class="glass divide-y" style="border-color: rgba(255,255,255,0.1);">
+                    {% for product in products %}
+                        <a href="{% url 'life_market:product_detail' product.pk %}" class="flex items-center justify-between px-5 py-4 hover:bg-white/5 transition no-underline" style="color: inherit;">
+                            <div>
+                                <div class="font-semibold text-white">{{ product.products_name }}</div>
+                                <div class="text-sm text-muted">{{ product.category.name|default:"Umumiy" }} &middot; {{ product.price }} so‘m</div>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full"
+                                  style="{% if product.in_stock %}background: rgba(52,211,153,.15); color:#6ee7b7; border:1px solid rgba(52,211,153,.35);{% else %}background: rgba(248,113,113,.15); color:#fecaca; border:1px solid rgba(248,113,113,.35);{% endif %}">
+                                {% if product.in_stock %}Omborda{% else %}Yo‘q{% endif %}
+                            </span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass glass-card text-center text-muted py-10">Hali mahsulot qo‘shmagansiz.</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <h2 class="text-lg font-bold text-white mb-3">+ Yangi mahsulot</h2>
+            <div class="glass glass-card">
+                <form method="post" action="{% url 'life_market:product_create' %}" enctype="multipart/form-data" class="space-y-4">
+                    {% csrf_token %}
+                    {% for field in product_form %}
+                        <div>
+                            <label>{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<p class="text-sm mt-1" style="color:#fca5a5;">{{ error }}</p>{% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn-glow w-full">Qo‘shish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <h2 class="text-lg font-bold text-white mb-3">Mening buyurtmalarim</h2>
+    {% if orders %}
+        <div class="glass overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Mahsulot</th><th>Soni</th><th>Jami</th><th>Holat</th><th>Sana</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                            <tr>
+                                <td class="text-muted">{{ order.pk }}</td>
+                                <td>
+                                    <a href="{% url 'life_market:product_detail' order.product.pk %}" class="text-link no-underline hover:underline">{{ order.product.products_name }}</a>
+                                </td>
+                                <td>{{ order.quantity }}</td>
+                                <td class="font-bold text-emerald-300">{{ order.total_price }} so‘m</td>
+                                <td>{{ order.get_status_display }}</td>
+                                <td class="text-muted">{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="glass glass-card text-center text-muted py-10">
+            Hali buyurtma bermagansiz.
+            <a href="{% url 'life_market:catalog_list' %}" class="text-link no-underline block mt-2">Katalogga o‘tish &rarr;</a>
+        </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

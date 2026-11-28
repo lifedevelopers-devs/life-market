@@ -1,0 +1,49 @@
+{% extends "LIFE_MARKET/base.html" %}
+{% block title %}{{ product.products_name }} — LIFE MARKET v1.0{% endblock %}
+
+{% block content %}
+<div class="glass glass-card fade-in">
+    <a href="{% url 'life_market:catalog_list' %}" class="text-sm text-emerald-300 hover:text-emerald-200 no-underline">&larr; Katalogga qaytish</a>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+        <div class="rounded-2xl overflow-hidden h-80 md:h-96 flex items-center justify-center"
+             style="background: linear-gradient(135deg, rgba(52,211,153,0.15), rgba(167,139,250,0.15)); border: 1px solid rgba(255,255,255,0.12);">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.products_name }}" class="w-full h-full object-cover">
+            {% else %}
+                <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1" opacity=".5">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>
+                </svg>
+            {% endif %}
+        </div>
+
+        <div class="flex flex-col">
+            <div class="text-sm text-muted mb-2">
+                <span class="chip !py-1 !px-3 !text-xs">{{ product.category.name|default:"Umumiy" }}</span>
+                <span class="text-muted ml-2">Sotuvchi: {{ product.seller.username }}</span>
+            </div>
+            <h1 class="section-title mb-3">{{ product.products_name }}</h1>
+            <p class="text-muted mb-6 whitespace-pre-line leading-relaxed">{{ product.description|default:"Tavsif kiritilmagan." }}</p>
+            <div class="price text-3xl mb-6">{{ product.price }} so‘m</div>
+
+            {% if product.in_stock %}
+                <form method="post" class="flex flex-wrap items-center gap-3">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="1" min="1"
+                           class="!w-28 text-center text-lg font-bold">
+                    <button type="submit" class="btn-glow">Buyurtma berish</button>
+                </form>
+                {% if not user.is_authenticated %}
+                    <p class="text-sm text-muted mt-3">
+                        Buyurtma berish uchun <a href="{% url 'accounts:login' %}" class="text-link no-underline">kiring</a>
+                        yoki <a href="{% url 'accounts:register' %}" class="text-link no-underline">ro‘yxatdan o‘ting</a>.
+                    </p>
+                {% endif %}
+            {% else %}
+                <span class="inline-block px-5 py-2 rounded-full text-sm font-bold"
+                      style="background: rgba(248,113,113,.15); color:#fecaca; border:1px solid rgba(248,113,113,.4);">Omborda yo‘q</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

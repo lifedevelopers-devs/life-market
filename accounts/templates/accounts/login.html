@@ -1,0 +1,31 @@
+{% extends "LIFE_MARKET/base.html" %}
+{% block title %}Kirish — LIFE MARKET v 1.0{% endblock %}
+
+{% block content %}
+<div class="glass glass-card max-w-md mx-auto fade-in">
+    <div class="text-center mb-6">
+        <h1 class="section-title">Xush kelibsiz!</h1>
+        <p class="text-muted text-sm mt-1">LIFE MARKET v 1.0 ga kiring</p>
+    </div>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label for="id_username">Foydalanuvchi nomi</label>
+            <input type="text" name="username" id="id_username" required autofocus>
+        </div>
+        <div>
+            <label for="id_password">Parol</label>
+            <input type="password" name="password" id="id_password" required>
+        </div>
+        {% if form.non_field_errors %}
+            <div class="text-sm" style="color:#fca5a5;">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <button type="submit" class="btn-glow w-full">Kirish</button>
+    </form>
+
+    <p class="text-sm text-muted mt-5 text-center">
+        Hisobingiz yo‘qmi? <a href="{% url 'accounts:register' %}" class="text-link no-underline">Ro‘yxatdan o‘ting</a>
+    </p>
+</div>
+{% endblock %}

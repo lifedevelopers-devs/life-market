@@ -1,0 +1,35 @@
+{% extends "LIFE_MARKET/base.html" %}
+{% block title %}Ro‘yxatdan o‘tish — LIFE MARKET v 1.0 {% endblock %}
+
+{% block content %}
+<div class="glass glass-card max-w-md mx-auto fade-in">
+    <div class="text-center mb-6">
+        <h1 class="section-title">Ro‘yxatdan o‘tish</h1>
+        <p class="text-muted text-sm mt-1">LIFE MARKET v 1.0 oilasiga qo‘shiling</p>
+    </div>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<p class="text-xs text-muted mt-1">{{ field.help_text }}</p>{% endif %}
+                {% for error in field.errors %}
+                    <p class="text-sm mt-1" style="color:#fca5a5;">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="text-sm" style="color:#fca5a5;">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <button type="submit" class="btn-glow w-full">Ro‘yxatdan o‘tish</button>
+    </form>
+
+    <p class="text-sm text-muted mt-5 text-center">
+        Hisobingiz bormi? <a href="{% url 'accounts:login' %}" class="text-link no-underline">Kirish</a>
+    </p>
+</div>
+{% endblock %}
